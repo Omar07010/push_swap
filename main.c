@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 16:06:43 by ohajjaji          #+#    #+#             */
+/*   Updated: 2026/12/03 16:06:44 by ohajjaji         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "header.h"
 
 int main(int argc, char **argv)
@@ -43,17 +55,16 @@ int main(int argc, char **argv)
 		// t_stack *current2 = stack_b;
 		//#####################################||
 	current = head;
-	insertion_sort(&current, &stack_b);
+	med_sort(&current, &stack_b);
 	// -------------------------------------//
 	// printf("\n-------------------------------------\n");
 	
-	while (current->next != NULL)
+	while (current)
 	{
-		printf("%d\n", current->value);
+		printf("%d\n", current->index);
 		current = current->next;
 	}
-	printf("%d\n", current->value);
-	printf("_ _\na b");
+	// printf("_ _\na b");
 	return (0);
 }
 

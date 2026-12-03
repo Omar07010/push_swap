@@ -1,4 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
+/*   Updated: 2026/12/03 16:06:38 by ohajjaji         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "header.h"
+
+int find_max(t_stack *stack)
+{
+    int max;
+
+    max = stack->value;
+    while (stack)
+    {
+        if (stack->value > max)
+            max = stack->value;
+        stack = stack->next;
+    }
+    return (max);
+}
+
+int count_len(t_stack *stack)
+{
+    int len;
+
+    len = 0;
+    while (stack)
+    {
+        stack = stack->next;
+        len++;
+    }
+    return (len);
+}
 
 double	count_disorder(t_stack	*stack)
 {
