@@ -6,25 +6,11 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/03 16:06:24 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/05 14:17:42 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
-
-static int	find_min(t_stack *stack)
-{
-	int	min;
-
-	min = stack->value;
-	while ((stack) != NULL)
-	{
-		if (min > stack->value)
-			min = stack->value;
-		stack = (stack)->next;
-	}
-	return (min);
-}
 
 static int	find_index(t_stack *stack)
 {
@@ -65,14 +51,16 @@ static int	short_way(t_stack **stack_a, int index, int min, int len)
 	return (mov);
 }
 
-void	simple_sort(t_stack **stack_a, t_stack **stack_b)
+void	simple_sort(t_stack **stack_a)
 {
+	t_stack *stack_b;
 	int		min;
 	double	disorder;
 	int		mov;
 	int		index;
 	int		len;
 
+	stack_b = NULL;
 	mov = 0;
 	while (*stack_a)
 	{
@@ -82,15 +70,15 @@ void	simple_sort(t_stack **stack_a, t_stack **stack_b)
 		disorder = count_disorder(*stack_a);
 		if (disorder == 0)
 			break ;
-		short_way(stack_a, index, min, len);
-		push_b(stack_a, stack_b);
+		mov += short_way(stack_a, index, min, len);
+		push_b(stack_a, &stack_b);
 		mov++;
-		if ((*stack_a)->next == NULL)
+		if (!(*stack_a)->next)
 			break ;
 	}
-	while (*stack_b)
+	while (stack_b)
 	{
-		push_a(stack_a, stack_b);
+		push_a(stack_a, &stack_b);
 		mov++;
 	}
 	printf("moves = %d\n", mov);

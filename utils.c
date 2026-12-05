@@ -6,11 +6,42 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/03 16:06:38 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/05 13:38:49 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
+
+void	ft_lstadd_back(t_stack **lst, t_stack *new)
+{
+	t_stack	*last_node;
+
+	if (!lst || !new)
+		return ;
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return ;
+	}
+	last_node = *lst;
+	while (last_node->next)
+		last_node = last_node->next;
+	last_node->next = new;
+}
+
+int	find_min(t_stack *stack)
+{
+	int	min;
+
+	min = stack->value;
+	while ((stack) != NULL)
+	{
+		if (min > stack->value)
+			min = stack->value;
+		stack = (stack)->next;
+	}
+	return (min);
+}
 
 int find_max(t_stack *stack)
 {
@@ -47,10 +78,10 @@ double	count_disorder(t_stack	*stack)
 	
 	mis = 0;
 	total = 0;
-	while (stack->next != NULL)
+	while (stack->next)
 	{
 		after = stack->next;
-		while (after->next != NULL)
+		while (after->next)
 		{
 			if (stack->value > after->value)
 				mis++;

@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:07:03 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/03 16:07:04 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/05 09:18:18 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ void rotate(t_stack **stack) // rotate a or b, it work with both stacks.
     t_stack *top;
 
     if (!stack || !*stack)
+        return ;
+    if ((*stack)->next == NULL)
         return ;
     top = (*stack)->next;
     last_node = *stack;

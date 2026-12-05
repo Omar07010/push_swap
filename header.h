@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/03 16:06:40 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:24:34 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,12 @@ typedef struct	s_stack
 {
 	int				value;
 	int index;
-	int chunks;
+	int chunk;
 	struct s_stack	*next;
 }	t_stack;
 
 // UTILS PART
+int	find_min(t_stack *stack);
 int find_max(t_stack *stack);
 int count_len(t_stack *stack);
 int	ft_atoi(const char *nptr);
@@ -46,11 +47,13 @@ void rotate(t_stack **stack);
 void rotate_a_b(t_stack **stack_a, t_stack **stack_b);
 void reverse_rotate(t_stack **stack);
 void reverse_rotate_a_b(t_stack **stack_a, t_stack **stack_b);
+void ft_lstadd_back(t_stack **lst, t_stack *new);
+
 
 // SIMPLE ALGO (BIG_O(n2))
-void	simple_sort(t_stack **stack_a, t_stack **stack_b);
+void	simple_sort(t_stack **stack_a);
 
 // MEDIOM ALGO (big_O(n sqart n))
-void	med_sort(t_stack **stack_a, t_stack **stack_b);
+void	medium_sort(t_stack **stack_a);
 
 #endif
