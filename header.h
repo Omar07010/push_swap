@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/05 12:24:34 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/06 13:58:54 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,24 @@ typedef struct	s_stack
 	struct s_stack	*next;
 }	t_stack;
 
-// UTILS PART
+// CHUNKS PART
+int found_chunk(t_stack *stack, int chunk);
+void push_chunks(t_stack **stack_a, t_stack **stack_b, int chunks_len);
+
+// SRC/SEARCH_FOR_NODE PART
+int	find_index(t_stack *stack, int num);
 int	find_min(t_stack *stack);
 int find_max(t_stack *stack);
+
+// SRC/UTILS PART
+int ft_sqrt(int nbr);
 int count_len(t_stack *stack);
 int	ft_atoi(const char *nptr);
 double	count_disorder(t_stack	*stack);
+int	find_last_min(t_stack *stack, long last_min);
+
+// SRC/LIST PART
+void ft_lstadd_back(t_stack **lst, t_stack *new);
 t_stack *ft_lstnew(int *content);
 
 // SWAP PART
@@ -47,8 +59,6 @@ void rotate(t_stack **stack);
 void rotate_a_b(t_stack **stack_a, t_stack **stack_b);
 void reverse_rotate(t_stack **stack);
 void reverse_rotate_a_b(t_stack **stack_a, t_stack **stack_b);
-void ft_lstadd_back(t_stack **lst, t_stack *new);
-
 
 // SIMPLE ALGO (BIG_O(n2))
 void	simple_sort(t_stack **stack_a);

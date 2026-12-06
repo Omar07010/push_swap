@@ -6,56 +6,11 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/05 13:38:49 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/06 13:53:05 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header.h"
-
-void	ft_lstadd_back(t_stack **lst, t_stack *new)
-{
-	t_stack	*last_node;
-
-	if (!lst || !new)
-		return ;
-	if (*lst == NULL)
-	{
-		*lst = new;
-		return ;
-	}
-	last_node = *lst;
-	while (last_node->next)
-		last_node = last_node->next;
-	last_node->next = new;
-}
-
-int	find_min(t_stack *stack)
-{
-	int	min;
-
-	min = stack->value;
-	while ((stack) != NULL)
-	{
-		if (min > stack->value)
-			min = stack->value;
-		stack = (stack)->next;
-	}
-	return (min);
-}
-
-int find_max(t_stack *stack)
-{
-    int max;
-
-    max = stack->value;
-    while (stack)
-    {
-        if (stack->value > max)
-            max = stack->value;
-        stack = stack->next;
-    }
-    return (max);
-}
+#include "../header.h"
 
 int count_len(t_stack *stack)
 {
@@ -95,17 +50,18 @@ double	count_disorder(t_stack	*stack)
 	}
 	return ((double)mis / total);
 }
-
-t_stack *ft_lstnew(int *content)
+int ft_sqrt(int nbr)
 {
-    t_stack *node;
+    int i;
 
-    node = malloc(sizeof(t_stack));
-    if(!node)
-        return (NULL);
-    node->value = *content;
-    node->next = NULL;
-    return (node);
+    i = 1;
+    while (i <= nbr / i)
+	{
+		if (i * i == nbr)
+			return (i);
+		i++;
+	}
+    return (i - 1);
 }
 
 int	ft_atoi(const char *nptr)

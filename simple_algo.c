@@ -6,28 +6,13 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/05 14:17:42 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:56:00 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-static int	find_index(t_stack *stack)
-{
-	int	min;
-	int	index;
-
-	min = find_min(stack);
-	index = 0;
-	while (stack->value != min)
-	{
-		index++;
-		stack = stack->next;
-	}
-	return (index);
-}
-
-static int	short_way(t_stack **stack_a, int index, int min, int len)
+static int	shortest_path_to_min(t_stack **stack_a, int index, int min, int len)
 {
 	int	mov;
 
@@ -51,31 +36,37 @@ static int	short_way(t_stack **stack_a, int index, int min, int len)
 	return (mov);
 }
 
-void	simple_sort(t_stack **stack_a)
+void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, int *mov)
 {
-	t_stack *stack_b;
 	int		min;
 	double	disorder;
-	int		mov;
 	int		index;
 	int		len;
 
-	stack_b = NULL;
-	mov = 0;
 	while (*stack_a)
 	{
-		index = find_index(*stack_a);
 		min = find_min(*stack_a);
+		index = find_index(*stack_a, min);
 		len = count_len(*stack_a);
 		disorder = count_disorder(*stack_a);
 		if (disorder == 0)
 			break ;
-		mov += short_way(stack_a, index, min, len);
-		push_b(stack_a, &stack_b);
-		mov++;
-		if (!(*stack_a)->next)
+		(*mov) += shortest_path_to_min(stack_a, index, min, len);
+		push_b(stack_a, stack_b);
+		(*mov)++;
+		if (!*stack_a || !(*stack_a)->next)
 			break ;
 	}
+}
+
+void	simple_sort(t_stack **stack_a)
+{
+	t_stack	*stack_b;
+	int		mov;
+
+	stack_b = NULL;
+	mov = 0;
+	sort_stack_a(stack_a, &stack_b, &mov);
 	while (stack_b)
 	{
 		push_a(stack_a, &stack_b);
