@@ -6,18 +6,19 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/06 16:56:00 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:26:48 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-static int	shortest_path_to_min(t_stack **stack_a, int index, int min, int len)
+static int	shortest_path_to_min(t_stack **stack_a, int position, int min,
+		int len)
 {
 	int	mov;
 
 	mov = 0;
-	if (index < (len / 2))
+	if (position < (len / 2))
 	{
 		while ((*stack_a)->value != min)
 		{
@@ -40,22 +41,26 @@ void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, int *mov)
 {
 	int		min;
 	double	disorder;
-	int		index;
+	int		position;
 	int		len;
 
 	while (*stack_a)
 	{
 		min = find_min(*stack_a);
-		index = find_index(*stack_a, min);
+		position = find_index(*stack_a, min);
 		len = count_len(*stack_a);
 		disorder = count_disorder(*stack_a);
-		if (disorder == 0)
+		if (disorder == 0 || (len == 2 && disorder == 0))
 			break ;
-		(*mov) += shortest_path_to_min(stack_a, index, min, len);
+		else if (len == 2 && disorder != 0)
+		{
+			swap_a(stack_a);
+			(*mov)++;
+			break ;
+		}
+		(*mov) += shortest_path_to_min(stack_a, position, min, len);
 		push_b(stack_a, stack_b);
 		(*mov)++;
-		if (!*stack_a || !(*stack_a)->next)
-			break ;
 	}
 }
 

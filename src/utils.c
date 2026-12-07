@@ -6,16 +6,30 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/06 13:53:05 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:28:41 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header.h"
 
+int	count_number_len(int n)
+{
+    int count;
+
+    count = 1;
+    while (n > 9)
+    {
+        n = n / 10;
+        count++;
+    }
+    return (count);
+}
 int count_len(t_stack *stack)
 {
     int len;
 
+	if (!stack)
+		return (-1);
     len = 0;
     while (stack)
     {

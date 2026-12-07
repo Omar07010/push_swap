@@ -7,7 +7,7 @@ SRCS = main.c push_stack.c rotate.c\
 		swap_stack.c src/utils.c\
 		src/search_for_node.c src/list.c\
 		simple_algo.c medium_algo.c\
-		chunks.c\
+		chunks.c complex_algo.c\
 
 OBJS = $(SRCS:.c=.o)
 

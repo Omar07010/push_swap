@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/06 13:58:54 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:29:51 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,14 @@ void push_chunks(t_stack **stack_a, t_stack **stack_b, int chunks_len);
 int	find_index(t_stack *stack, int num);
 int	find_min(t_stack *stack);
 int find_max(t_stack *stack);
+int	find_last_min(t_stack *stack, long last_min);
 
 // SRC/UTILS PART
+int	count_number_len(int n);
 int ft_sqrt(int nbr);
 int count_len(t_stack *stack);
 int	ft_atoi(const char *nptr);
 double	count_disorder(t_stack	*stack);
-int	find_last_min(t_stack *stack, long last_min);
 
 // SRC/LIST PART
 void ft_lstadd_back(t_stack **lst, t_stack *new);
@@ -65,5 +66,8 @@ void	simple_sort(t_stack **stack_a);
 
 // MEDIOM ALGO (big_O(n sqart n))
 void	medium_sort(t_stack **stack_a);
+
+// COMPLEX ALGO
+void    radix_algo(t_stack **stack_a);
 
 #endif
