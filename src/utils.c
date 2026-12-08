@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:28:41 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:38:15 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int count_len(t_stack *stack)
     return (len);
 }
 
-double	count_disorder(t_stack	*stack)
+double	compute_disorder(t_stack	*stack)
 {
 	int mis;
 	int total;

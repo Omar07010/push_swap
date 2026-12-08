@@ -6,89 +6,83 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:05:01 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:32:45 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:28:20 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-static int find_by_mod(int value, int position)
-{
-    int div1;
-    int div2;
-    int result;
-    
-    div1 = 10;
-    div2 = 1;
-    while (position)
-    {
-        div1 *= 10;
-        div2 *= 10;
-        position--;
-    }
-    result = ((value % div1) / div2);
-    return (result);
-}
-
-static int find_max_by_digit(t_stack *stack, int position)
+static int count_binary(t_stack *stack)
 {
     int max;
-    int max_by_position;
-    int max_node_value;
+    int passes;
 
-    max = -1;
-    while (stack)
+    max = find_max(stack);
+    passes = 0;
+    while (max)
     {
-        max_by_position = find_by_mod(stack->value, position);
-        if (max_by_position > max)
-        {
-            max = max_by_position;
-            max_node_value = stack->value;
-        }
-        stack = stack->next;
+        max >>= 1;
+        passes++;
     }
-    return (max_node_value);
+    return (passes);
 }
 
-void track_position(t_stack **stack_a, t_stack **stack_b, int position)
+void radix_sort_helper(t_stack **stack_a, t_stack **stack_b, int len, int passes)
 {
-    int res;
-    int index;
-    int max_len;
-    int max;
-    
-    max = find_max(*stack_a);
-    max_len = count_number_len(max);
-    while (*stack_a)
-    {
-        if (position >= max_len)
-            break ;    
-        res = find_max_by_digit((*stack_a), position);
-        index = find_index((*stack_a), res);
-        if (index == -1)
-            return ;
-        while (index)
-        {
-            rotate(stack_a);
-            index--;
-        }
-        push_b(stack_a, stack_b);
-    }
-}
-
-void    radix_algo(t_stack **stack_a)
-{
-
-    // t_stack *head;
+    int len_b;
     int position;
-    t_stack *stack_b;
-    stack_b = NULL;
+    int result;
+    int tmp;
     
-    // int min;
-    // min = find_min(*stack_a);
+    int moves = 0;
     position = 0;
-    track_position(stack_a, &stack_b, position);
+    while (passes)
+    {
+        tmp = len;
+        while (tmp--)
+        {
+            result = (*stack_a)->value >> position;
+            if (result & 1)
+            {rotate(stack_a); moves++;}
+            else
+            {push_b(stack_a, stack_b); moves++;}
+        }
+        len_b = count_len(*stack_b);
+        while (len_b--)
+        {push_a(stack_a, stack_b); moves++;}
+        position++;
+        passes--;
+    }
+    printf("moves = %d\n", moves);
+}
 
-    // THE SORT PART WILL START FROM HERE //
-
+void    radix_sort(t_stack **stack_a)
+{
+    t_stack *stack_b;
+    t_stack *head;
+    int len_a;
+    int min;
+    int passes;
+    
+    
+    len_a = count_len(*stack_a);
+    stack_b = NULL;
+    min = find_min(*stack_a);
+    if (min < 0)
+        min *= -1;
+    
+    head = *stack_a;
+    while (head)
+    {
+        head->value += min;
+        head = head->next;
+    }
+    passes = count_binary(*stack_a);
+    radix_sort_helper(stack_a, &stack_b, len_a, passes);
+    head = *stack_a;
+    while (head)
+    {
+        head->value -= min;
+        head = head->next;
+    }
 }

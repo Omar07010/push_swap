@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:26:48 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:38:54 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, int *mov)
 		min = find_min(*stack_a);
 		position = find_index(*stack_a, min);
 		len = count_len(*stack_a);
-		disorder = count_disorder(*stack_a);
+		disorder = compute_disorder(*stack_a);
 		if (disorder == 0 || (len == 2 && disorder == 0))
 			break ;
 		else if (len == 2 && disorder != 0)

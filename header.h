@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:29:51 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:47:54 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	count_number_len(int n);
 int ft_sqrt(int nbr);
 int count_len(t_stack *stack);
 int	ft_atoi(const char *nptr);
-double	count_disorder(t_stack	*stack);
+double	compute_disorder(t_stack	*stack);
 
 // SRC/LIST PART
 void ft_lstadd_back(t_stack **lst, t_stack *new);
@@ -68,6 +68,6 @@ void	simple_sort(t_stack **stack_a);
 void	medium_sort(t_stack **stack_a);
 
 // COMPLEX ALGO
-void    radix_algo(t_stack **stack_a);
+void    radix_sort(t_stack **stack_a);
 
 #endif
