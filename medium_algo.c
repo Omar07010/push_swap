@@ -6,20 +6,19 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:31 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/16 11:52:29 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:39:24 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-void	set_values_to_chunks_and_indexes(t_stack **stack, int min, int index,
+static void	set_values_to_chunks(t_stack **stack, int min,
 		int chunk)
 {
 	while (*stack)
 	{
 		if ((*stack)->value == min)
 		{
-			(*stack)->index = index;
 			(*stack)->chunk = chunk;
 			break ;
 		}
@@ -42,7 +41,7 @@ static void	set_index(t_stack *stack, int *last_chunk, int sq)
 	{
 		head = stack;
 		min = find_last_min(head, last_min);
-		set_values_to_chunks_and_indexes(&head, min, index, chunk);
+		set_values_to_chunks(&head, min, chunk);
 		*last_chunk = chunk;
 		last_min = min;
 		index++;
