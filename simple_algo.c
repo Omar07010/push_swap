@@ -6,76 +6,70 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:38:54 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:51:12 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-static int	shortest_path_to_min(t_stack **stack_a, int position, int min,
+static void	shortest_path_to_min(t_stack **stack_a, int min, t_counter *counter,
 		int len)
 {
-	int	mov;
+	int	position;
 
-	mov = 0;
+	position = find_index(*stack_a, min);
 	if (position < (len / 2))
 	{
 		while ((*stack_a)->value != min)
 		{
-			rotate(stack_a);
-			mov++;
+			rotate_a(stack_a);
+			(counter->ra)++;
 		}
 	}
 	else
 	{
 		while ((*stack_a)->value != min)
 		{
-			reverse_rotate(stack_a);
-			mov++;
+			reverse_rotate_a(stack_a);
+			(counter->rra)++;
 		}
 	}
-	return (mov);
 }
 
-void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, int *mov)
+void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, t_counter *counter)
 {
 	int		min;
 	double	disorder;
-	int		position;
 	int		len;
 
 	while (*stack_a)
 	{
 		min = find_min(*stack_a);
-		position = find_index(*stack_a, min);
 		len = count_len(*stack_a);
 		disorder = compute_disorder(*stack_a);
-		if (disorder == 0 || (len == 2 && disorder == 0))
+		if (disorder == 0)
 			break ;
 		else if (len == 2 && disorder != 0)
 		{
 			swap_a(stack_a);
-			(*mov)++;
+			(counter->sa)++;
 			break ;
 		}
-		(*mov) += shortest_path_to_min(stack_a, position, min, len);
+		shortest_path_to_min(stack_a, min, counter, len);
 		push_b(stack_a, stack_b);
-		(*mov)++;
+		(counter->pb)++;
 	}
 }
 
-void	simple_sort(t_stack **stack_a)
+void	simple_sort(t_stack **stack_a, t_counter *counter)
 {
 	t_stack	*stack_b;
-	int		mov;
 
 	stack_b = NULL;
-	mov = 0;
-	sort_stack_a(stack_a, &stack_b, &mov);
+	sort_stack_a(stack_a, &stack_b, counter);
 	while (stack_b)
 	{
 		push_a(stack_a, &stack_b);
-		mov++;
+		(counter->pa)++;
 	}
-	printf("moves = %d\n", mov);
 }

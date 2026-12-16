@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:45:52 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/06 13:46:10 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:23:44 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,15 @@ void	ft_lstadd_back(t_stack **lst, t_stack *new)
 		last_node = last_node->next;
 	last_node->next = new;
 }
-t_stack *ft_lstnew(int *content)
-{
-    t_stack *node;
 
-    node = malloc(sizeof(t_stack));
-    if(!node)
-        return (NULL);
-    node->value = *content;
-    node->next = NULL;
-    return (node);
+t_stack	*ft_lstnew(int *content)
+{
+	t_stack	*node;
+
+	node = malloc(sizeof(t_stack));
+	if (!node)
+		return (NULL);
+	node->value = *content;
+	node->next = NULL;
+	return (node);
 }

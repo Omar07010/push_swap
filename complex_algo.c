@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:05:01 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/15 12:05:15 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:16:27 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,40 +45,55 @@ static int	count_binary(int len)
 	return (passes);
 }
 
-void	radix_sort_helper(t_stack **stack_a, t_stack **stack_b, int len,
-		int passes)
+static void	push_back_to_a(t_stack **stack_a, t_stack **stack_b,
+		t_counter *counter)
+{
+	while (*stack_b)
+	{
+		push_a(stack_a, stack_b);
+		(counter->pa)++;
+	}
+}
+
+void	radix_sort_helper(t_stack **stack_a, t_stack **stack_b,
+		t_counter *counter, int len)
 {
 	int	position;
-	int	result;
 	int	tmp;
-    
+	int	passes;
+
+	passes = count_binary(len);
 	position = 0;
 	while (passes--)
 	{
 		tmp = len;
 		while (tmp--)
 		{
-			result = ((*stack_a)->index) >> position & 1;
-			if (result)
-				rotate(stack_a);
+			if (((*stack_a)->index) >> position & 1)
+			{
+				rotate_a(stack_a);
+				(counter->ra)++;
+			}
 			else
+			{
 				push_b(stack_a, stack_b);
+				(counter->pb)++;
+			}
 		}
-		while (*stack_b)
-			push_a(stack_a, stack_b);
+		push_back_to_a(stack_a, stack_b, counter);
 		position++;
 	}
 }
 
-void	radix_sort(t_stack **stack_a)
+void	radix_sort(t_stack **stack_a, t_counter *counter)
 {
 	t_stack	*stack_b;
 	int		len_a;
-	int		passes;
 
+	if (!stack_a || !*stack_a)
+		return ;
 	len_a = count_len(*stack_a);
 	set_radix_index(stack_a, len_a);
 	stack_b = NULL;
-	passes = count_binary(len_a);
-	radix_sort_helper(stack_a, &stack_b, len_a, passes);
+	radix_sort_helper(stack_a, &stack_b, counter, len_a);
 }

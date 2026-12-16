@@ -6,58 +6,42 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:07:03 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/05 09:18:18 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:41:00 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header.h"
 
-// ROTATE PART //
-void rotate(t_stack **stack) // rotate a or b, it work with both stacks.
+static void	rotate(t_stack **stack)
 {
-    t_stack *last_node;
-    t_stack *top;
+	t_stack	*last_node;
+	t_stack	*top;
 
-    if (!stack || !*stack)
-        return ;
-    if ((*stack)->next == NULL)
-        return ;
-    top = (*stack)->next;
-    last_node = *stack;
-    while (last_node->next != NULL)
-        last_node = last_node->next;
-    last_node->next = *stack;
-    (*stack)->next = NULL;
-    *stack = top;
+	if (!stack || !*stack)
+		return ;
+	if ((*stack)->next == NULL)
+		return ;
+	top = (*stack)->next;
+	last_node = *stack;
+	while (last_node->next != NULL)
+		last_node = last_node->next;
+	last_node->next = *stack;
+	(*stack)->next = NULL;
+	*stack = top;
 }
 
-void rotate_a_b(t_stack **stack_a, t_stack **stack_b)
+void	rotate_a(t_stack **stack_a)
 {
-    rotate(stack_a);
-    rotate(stack_b);
+	rotate(stack_a);
 }
 
-void reverse_rotate(t_stack **stack) // reverese rotate a or b, it work with both stacks.
+void	rotate_b(t_stack **stack_b)
 {
-    t_stack *last_node;
-    t_stack *before_last;
-
-    last_node = *stack;
-    if (last_node->next == NULL)
-        return ;
-    while (last_node->next != NULL)
-    {
-        if (last_node->next->next == NULL)
-            before_last = last_node;
-        last_node = last_node->next;
-    }
-    before_last->next = NULL;
-    last_node->next = *stack;
-    *stack = last_node;
+	rotate(stack_b);
 }
 
-void reverse_rotate_a_b(t_stack **stack_a, t_stack **stack_b)
+void	rotate_a_b(t_stack **stack_a, t_stack **stack_b)
 {
-    reverse_rotate(stack_a);
-    reverse_rotate(stack_b);
+	rotate(stack_a);
+	rotate(stack_b);
 }

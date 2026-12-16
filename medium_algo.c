@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:31 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/15 10:57:01 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:52:29 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,22 +27,18 @@ void	set_values_to_chunks_and_indexes(t_stack **stack, int min, int index,
 	}
 }
 
-static void	set_index(t_stack *stack, int *last_chunk)
+static void	set_index(t_stack *stack, int *last_chunk, int sq)
 {
 	t_stack	*head;
 	int		index;
 	int		chunk;
 	int		min;
 	long	last_min;
-	int		len;
-	int		sq;
 
-	len = count_len(stack);
 	index = 0;
 	chunk = 1;
 	last_min = -2147483649;
-	sq = ft_sqrt(len);
-	while (len-- > 0)
+	while (index < count_len(stack))
 	{
 		head = stack;
 		min = find_last_min(head, last_min);
@@ -55,30 +51,44 @@ static void	set_index(t_stack *stack, int *last_chunk)
 	}
 }
 
-void	medium_sort(t_stack **stack_a)
+static void	rotate_max_to_top_b(t_stack **stack_b, t_counter *counter,
+		int index)
+{
+	int	max;
+
+	max = find_max(*stack_b);
+	while ((*stack_b)->value != max)
+	{
+		if (index <= (count_len(*stack_b) / 2))
+		{
+			rotate_b(stack_b);
+			(counter->rb)++;
+		}
+		else
+		{
+			reverse_rotate_b(stack_b);
+			(counter->rrb)++;
+		}
+	}
+}
+
+void	medium_sort(t_stack **stack_a, t_counter *counter)
 {
 	t_stack	*stack_b;
 	int		chunk;
-	int		max;
 	int		index;
-	int		len;
+	int		sq;
 
 	chunk = 1;
 	stack_b = NULL;
-	set_index(*stack_a, &chunk);
-	push_chunks(stack_a, &stack_b, chunk);
+	sq = ft_sqrt(count_len(*stack_a));
+	set_index(*stack_a, &chunk, sq);
+	push_chunks(stack_a, &stack_b, counter, chunk);
 	while (stack_b)
 	{
-		len = count_len(stack_b);
-		max = find_max(stack_b);
-		index = find_index(stack_b, max);
-		while (stack_b->value != max)
-		{
-			if (index <= (len / 2))
-				rotate(&stack_b);
-			else
-				reverse_rotate(&stack_b);
-		}
+		index = find_index(stack_b, find_max(stack_b));
+		rotate_max_to_top_b(&stack_b, counter, index);
 		push_a(stack_a, &stack_b);
+		(counter->pa)++;
 	}
 }

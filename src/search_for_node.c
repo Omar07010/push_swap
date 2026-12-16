@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:53:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 15:37:47 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:22:44 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	find_index(t_stack *stack, int num)
 	return (-1);
 }
 
-
 int	find_min(t_stack *stack)
 {
 	long	min;
@@ -42,18 +41,18 @@ int	find_min(t_stack *stack)
 	return (min);
 }
 
-int find_max(t_stack *stack)
+int	find_max(t_stack *stack)
 {
-    long max;
+	long	max;
 
-    max = -2147483649;
-    while (stack)
-    {
-        if (stack->value > max)
-            max = stack->value;
-        stack = stack->next;
-    }
-    return (max);
+	max = -2147483649;
+	while (stack)
+	{
+		if (stack->value > max)
+			max = stack->value;
+		stack = stack->next;
+	}
+	return (max);
 }
 
 int	find_last_min(t_stack *stack, long last_min)

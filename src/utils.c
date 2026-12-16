@@ -6,7 +6,7 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:37 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/07 18:38:15 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:23:23 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,37 +14,38 @@
 
 int	count_number_len(int n)
 {
-    int count;
+	int	count;
 
-    count = 1;
-    while (n > 9)
-    {
-        n = n / 10;
-        count++;
-    }
-    return (count);
+	count = 1;
+	while (n > 9)
+	{
+		n = n / 10;
+		count++;
+	}
+	return (count);
 }
-int count_len(t_stack *stack)
+
+int	count_len(t_stack *stack)
 {
-    int len;
+	int	len;
 
 	if (!stack)
 		return (-1);
-    len = 0;
-    while (stack)
-    {
-        stack = stack->next;
-        len++;
-    }
-    return (len);
+	len = 0;
+	while (stack)
+	{
+		stack = stack->next;
+		len++;
+	}
+	return (len);
 }
 
-double	compute_disorder(t_stack	*stack)
+double	compute_disorder(t_stack *stack)
 {
-	int mis;
-	int total;
-	t_stack *after;
-	
+	int		mis;
+	int		total;
+	t_stack	*after;
+
 	mis = 0;
 	total = 0;
 	while (stack->next)
@@ -59,23 +60,24 @@ double	compute_disorder(t_stack	*stack)
 		}
 		if (stack->value > after->value)
 			mis++;
-		total++;			
-		stack = stack->next;			
+		total++;
+		stack = stack->next;
 	}
 	return ((double)mis / total);
 }
-int ft_sqrt(int nbr)
-{
-    int i;
 
-    i = 1;
-    while (i <= nbr / i)
+int	ft_sqrt(int nbr)
+{
+	int	i;
+
+	i = 1;
+	while (i <= nbr / i)
 	{
 		if (i * i == nbr)
 			return (i);
 		i++;
 	}
-    return (i - 1);
+	return (i - 1);
 }
 
 int	ft_atoi(const char *nptr)
