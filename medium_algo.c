@@ -6,47 +6,54 @@
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:06:31 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/16 13:39:24 by ohajjaji         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:11:09 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header.h"
+#include "push_swap.h"
 
-static void	set_values_to_chunks(t_stack **stack, int min,
-		int chunk)
+static int	found_chunk(t_stack *stack, int chunk)
 {
-	while (*stack)
+	while (stack)
 	{
-		if ((*stack)->value == min)
-		{
-			(*stack)->chunk = chunk;
-			break ;
-		}
-		(*stack) = (*stack)->next;
+		if (stack->chunk == chunk)
+			return (1);
+		stack = stack->next;
 	}
+	return (0);
 }
 
-static void	set_index(t_stack *stack, int *last_chunk, int sq)
+static void	push_chunks(t_stack **stack_a, t_stack **stack_b, t_counter *ops,
+		int chunks_len)
 {
-	t_stack	*head;
-	int		index;
-	int		chunk;
-	int		min;
-	long	last_min;
+	int	len;
+	int	chunk;
 
-	index = 0;
 	chunk = 1;
-	last_min = -2147483649;
-	while (index < count_len(stack))
+	while (chunk <= chunks_len)
 	{
-		head = stack;
-		min = find_last_min(head, last_min);
-		set_values_to_chunks(&head, min, chunk);
-		*last_chunk = chunk;
-		last_min = min;
-		index++;
-		if (index % sq == 0)
-			chunk++;
+		len = get_stack_size(*stack_a);
+		while (len)
+		{
+			if ((*stack_a)->chunk == chunk)
+			{
+				push_b(stack_a, stack_b);
+				if (ops->count_only != 1)
+					mini_printf(1, "pb\n");
+				(ops->pb)++;
+			}
+			else
+			{
+				rotate_a(stack_a);
+				if (ops->count_only != 1)
+					mini_printf(1, "ra\n");
+				(ops->ra)++;
+			}
+			if (!found_chunk(*stack_a, chunk))
+				break ;
+			len--;
+		}
+		chunk++;
 	}
 }
 
@@ -55,17 +62,21 @@ static void	rotate_max_to_top_b(t_stack **stack_b, t_counter *counter,
 {
 	int	max;
 
-	max = find_max(*stack_b);
+	max = get_max_num(*stack_b);
 	while ((*stack_b)->value != max)
 	{
-		if (index <= (count_len(*stack_b) / 2))
+		if (index <= (get_stack_size(*stack_b) / 2))
 		{
 			rotate_b(stack_b);
+			if (counter->count_only != 1)
+				mini_printf(1, "rb\n");
 			(counter->rb)++;
 		}
 		else
 		{
 			reverse_rotate_b(stack_b);
+			if (counter->count_only != 1)
+				mini_printf(1, "rrb\n");
 			(counter->rrb)++;
 		}
 	}
@@ -74,20 +85,21 @@ static void	rotate_max_to_top_b(t_stack **stack_b, t_counter *counter,
 void	medium_sort(t_stack **stack_a, t_counter *counter)
 {
 	t_stack	*stack_b;
-	int		chunk;
-	int		index;
-	int		sq;
+	int		chunks;
+	int		position;
 
-	chunk = 1;
 	stack_b = NULL;
-	sq = ft_sqrt(count_len(*stack_a));
-	set_index(*stack_a, &chunk, sq);
-	push_chunks(stack_a, &stack_b, counter, chunk);
+	if (compute_disorder(*stack_a) == 0)
+		return ;
+	set_indexes_and_chunks(*stack_a, &chunks);
+	push_chunks(stack_a, &stack_b, counter, chunks);
 	while (stack_b)
 	{
-		index = find_index(stack_b, find_max(stack_b));
-		rotate_max_to_top_b(&stack_b, counter, index);
+		position = get_position(stack_b, get_max_num(stack_b));
+		rotate_max_to_top_b(&stack_b, counter, position);
 		push_a(stack_a, &stack_b);
+		if (counter->count_only != 1)
+			mini_printf(1, "pa\n");
 		(counter->pa)++;
 	}
 }

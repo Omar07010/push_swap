@@ -3,31 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sojadiri <sojadiri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 16:07:03 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/16 09:41:00 by ohajjaji         ###   ########.fr       */
+/*   Created: 2026/12/16 14:37:08 by sojadiri          #+#    #+#             */
+/*   Updated: 2026/12/16 14:38:25 by sojadiri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header.h"
+#include "push_swap.h"
 
-static void	rotate(t_stack **stack)
+void	rotate(t_stack **stack)
 {
-	t_stack	*last_node;
 	t_stack	*top;
+	t_stack	*tmp;
 
-	if (!stack || !*stack)
-		return ;
-	if ((*stack)->next == NULL)
-		return ;
-	top = (*stack)->next;
-	last_node = *stack;
-	while (last_node->next != NULL)
-		last_node = last_node->next;
-	last_node->next = *stack;
-	(*stack)->next = NULL;
-	*stack = top;
+	if (stack && *stack && (*stack)->next)
+	{
+		top = *stack;
+		*stack = (*stack)->next;
+		tmp = *stack;
+		while (tmp->next)
+			tmp = tmp->next;
+		tmp->next = top;
+		top->next = NULL;
+	}
 }
 
 void	rotate_a(t_stack **stack_a)
@@ -40,7 +39,7 @@ void	rotate_b(t_stack **stack_b)
 	rotate(stack_b);
 }
 
-void	rotate_a_b(t_stack **stack_a, t_stack **stack_b)
+void	rotate_rotate(t_stack **stack_a, t_stack **stack_b)
 {
 	rotate(stack_a);
 	rotate(stack_b);

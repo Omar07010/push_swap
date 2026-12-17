@@ -1,41 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap_stack.c                                       :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sojadiri <sojadiri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 16:07:07 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/06 16:49:47 by ohajjaji         ###   ########.fr       */
+/*   Created: 2026/12/16 14:37:16 by sojadiri          #+#    #+#             */
+/*   Updated: 2026/12/16 14:38:25 by sojadiri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header.h"
+#include "push_swap.h"
 
-// SWAP PART //
-static void	swap_stack(t_stack **stack)
+void	swap(t_stack **top)
 {
 	t_stack	*tmp;
 
-	if (!*stack || !(*stack)->next)
-		return ;
-	tmp = (*stack)->next;
-	(*stack)->next = tmp->next;
-	tmp->next = *stack;
-	*stack = tmp;
+	if (top && *top && (*top)->next)
+	{
+		tmp = *top;
+		*top = (*top)->next;
+		tmp->next = (*top)->next;
+		(*top)->next = tmp;
+	}
 }
 
 void	swap_a(t_stack **stack_a)
 {
-	swap_stack(stack_a);
+	swap(stack_a);
 }
 
 void	swap_b(t_stack **stack_b)
 {
-	swap_stack(stack_b);
+	swap(stack_b);
 }
 
-void	swap_a_b(t_stack **stack_a, t_stack **stack_b)
+void	swap_swap(t_stack **stack_a, t_stack **stack_b)
 {
 	swap_a(stack_a);
 	swap_b(stack_b);

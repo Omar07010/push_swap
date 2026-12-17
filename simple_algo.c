@@ -3,73 +3,72 @@
 /*                                                        :::      ::::::::   */
 /*   simple_algo.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sojadiri <sojadiri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 16:06:23 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/16 09:51:12 by ohajjaji         ###   ########.fr       */
+/*   Created: 2026/12/16 20:05:41 by ohajjaji          #+#    #+#             */
+/*   Updated: 2026/12/17 11:13:24 by sojadiri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header.h"
+#include "push_swap.h"
 
-static void	shortest_path_to_min(t_stack **stack_a, int min, t_counter *counter,
-		int len)
+static void	check_position(t_stack **stack_a, int min, t_counter *ops, int len)
 {
 	int	position;
 
-	position = find_index(*stack_a, min);
-	if (position < (len / 2))
+	position = get_position(*stack_a, min);
+	while ((*stack_a)->value != min)
 	{
-		while ((*stack_a)->value != min)
+		if (position < (len / 2))
 		{
 			rotate_a(stack_a);
-			(counter->ra)++;
+			mini_printf(1, "ra\n");
+			(ops->ra)++;
 		}
-	}
-	else
-	{
-		while ((*stack_a)->value != min)
+		else
 		{
 			reverse_rotate_a(stack_a);
-			(counter->rra)++;
+			mini_printf(1, "rra\n");
+			(ops->rra)++;
 		}
 	}
 }
 
-void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, t_counter *counter)
+static void	sort_stack_a(t_stack **stack_a, t_stack **stack_b, t_counter *ops)
 {
 	int		min;
-	double	disorder;
 	int		len;
 
 	while (*stack_a)
 	{
-		min = find_min(*stack_a);
-		len = count_len(*stack_a);
-		disorder = compute_disorder(*stack_a);
-		if (disorder == 0)
+		min = get_min_number(*stack_a);
+		len = get_stack_size(*stack_a);
+		if (compute_disorder(*stack_a) == 0)
 			break ;
-		else if (len == 2 && disorder != 0)
+		else if (len == 2)
 		{
 			swap_a(stack_a);
-			(counter->sa)++;
+			mini_printf(1, "sa\n");
+			(ops->sa)++;
 			break ;
 		}
-		shortest_path_to_min(stack_a, min, counter, len);
+		check_position(stack_a, min, ops, len);
 		push_b(stack_a, stack_b);
-		(counter->pb)++;
+		mini_printf(1, "pb\n");
+		(ops->pb)++;
 	}
 }
 
-void	simple_sort(t_stack **stack_a, t_counter *counter)
+void	simple_sort(t_stack **stack_a, t_counter *ops)
 {
 	t_stack	*stack_b;
 
 	stack_b = NULL;
-	sort_stack_a(stack_a, &stack_b, counter);
+	sort_stack_a(stack_a, &stack_b, ops);
 	while (stack_b)
 	{
 		push_a(stack_a, &stack_b);
-		(counter->pa)++;
+		mini_printf(1, "pa\n");
+		(ops->pa)++;
 	}
 }

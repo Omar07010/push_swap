@@ -1,47 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   search_for_node.c                                  :+:      :+:    :+:   */
+/*   utils2.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ohajjaji <ohajjaji@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 11:53:39 by ohajjaji          #+#    #+#             */
-/*   Updated: 2026/12/15 12:22:44 by ohajjaji         ###   ########.fr       */
+/*   Created: 2026/12/16 20:04:32 by ohajjaji          #+#    #+#             */
+/*   Updated: 2026/12/16 20:04:37 by ohajjaji         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../header.h"
+#include "push_swap.h"
 
-int	find_index(t_stack *stack, int num)
+int	get_last_min(t_stack *stack, long last_min)
 {
-	int	index;
+	int	min;
 
-	index = 0;
-	while (stack)
+	min = get_max_num(stack);
+	while ((stack) != NULL)
 	{
-		if (stack->value == num)
-			return (index);
-		index++;
-		stack = stack->next;
-	}
-	return (-1);
-}
-
-int	find_min(t_stack *stack)
-{
-	long	min;
-
-	min = 2147483648;
-	while (stack)
-	{
-		if (min > stack->value)
+		if (stack->value < min && stack->value > last_min)
 			min = stack->value;
 		stack = (stack)->next;
 	}
 	return (min);
 }
 
-int	find_max(t_stack *stack)
+int	get_max_num(t_stack *stack)
 {
 	long	max;
 
@@ -55,16 +40,44 @@ int	find_max(t_stack *stack)
 	return (max);
 }
 
-int	find_last_min(t_stack *stack, long last_min)
+int	get_position(t_stack *stack_a, int num)
+{
+	int	i;
+
+	i = 0;
+	while (stack_a)
+	{
+		if (stack_a->value == num)
+			return (i);
+		stack_a = stack_a->next;
+		i++;
+	}
+	return (i);
+}
+
+int	get_stack_size(t_stack *stack)
+{
+	int	size;
+
+	size = 0;
+	while (stack)
+	{
+		size++;
+		stack = stack->next;
+	}
+	return (size);
+}
+
+int	get_min_number(t_stack *stack)
 {
 	int	min;
 
-	min = find_max(stack);
-	while ((stack) != NULL)
+	min = stack->value;
+	while (stack)
 	{
-		if (stack->value < min && stack->value > last_min)
+		if (stack->value < min)
 			min = stack->value;
-		stack = (stack)->next;
+		stack = stack->next;
 	}
 	return (min);
 }
